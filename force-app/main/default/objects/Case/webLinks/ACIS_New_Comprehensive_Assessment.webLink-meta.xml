@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_New_Comprehensive_Assessment</fullName>
+    <availability>online</availability>
+    <description>This will open the guided flow to create new Comprehensive Assessment record.</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <hasMenubar>false</hasMenubar>
+    <hasScrollbars>true</hasScrollbars>
+    <hasToolbar>false</hasToolbar>
+    <height>600</height>
+    <isResizable>true</isResizable>
+    <linkType>url</linkType>
+    <masterLabel>New Comprehensive Assessment</masterLabel>
+    <openType>newWindow</openType>
+    <position>none</position>
+    <protected>false</protected>
+    <showsLocation>false</showsLocation>
+    <showsStatus>false</showsStatus>
+    <url>/lightning/page/omnistudio/omniscript?omniscript__type=ACIS&amp;omniscript__subType=CreateAssessmentFosterCaseQuestions&amp;omniscript__language=English&amp;omniscript__theme=lightning&amp;omniscript__tabIcon=custom:custom18&amp;omniscript__tabLabel=Comprehensive Assessment&amp;omniscript__CaseId={!CASESAFEID(Case.Id)}&amp;omniscript__customPermission=ACIS_Restrict_Guided_Comprehensive_Assessment</url>
+</WebLink>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Freeze_FosterCareCase</fullName>
+    <active>true</active>
+    <description>To freeze record when foster care case is closed.</description>
+    <errorConditionFormula>AND( $Setup.ACIS_Case_Action_Validation__c.ACIS_Validations_Disabled__c =false,ACIS_Freeze_Case__c = True,NOT(ISCHANGED( ACIS_Freeze_Case__c )), ACIS_Case_Type__c = &apos;Foster Care&apos;)</errorConditionFormula>
+    <errorMessage>Case and all associated records cannot be modified.</errorMessage>
+</ValidationRule>

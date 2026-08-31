@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Case_action_ID_validation</fullName>
+    <active>true</active>
+    <description>This is to validate that end user can not change Case action ID</description>
+    <errorConditionFormula>AND(
+ACIS_Days_Old__c &gt; 1,
+ISCHANGED(CaseNumber), $Setup.ACIS_Case_Action_Validation__c.ACIS_Validations_Disabled__c ==false
+)</errorConditionFormula>
+    <errorDisplayField>ACIS_CaseNumber__c</errorDisplayField>
+    <errorMessage>You can not update Case Action Id</errorMessage>
+</ValidationRule>

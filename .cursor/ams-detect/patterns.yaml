@@ -1,0 +1,25 @@
+# Local IDE copy. Cloud webhook embeds the same rules in AUTOMATION.md / the Automation prompt.
+patterns:
+  - id: launch_workflow_visibility
+    name: Launch Workflow button visibility
+    keywords:
+      - launch workflow
+      - button
+      - visibility
+      - investigation case
+      - acis
+      - case worker
+    component_hints:
+      - ACIS_Investigation_Case_Record_Page
+      - CustomButton.Case.ACIS_Workflow
+      - ACIS_Is_Case_Worker
+    next_step: "/tickets triage {number}"
+  - id: unclassified_salesforce
+    name: Salesforce / Case (unclassified)
+    keywords:
+      - salesforce
+      - lightning
+      - case
+      - button
+    component_hints: []
+    next_step: "/tickets triage {number}"

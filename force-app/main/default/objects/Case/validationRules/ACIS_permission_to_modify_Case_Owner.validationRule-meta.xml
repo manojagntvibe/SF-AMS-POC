@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_permission_to_modify_Case_Owner</fullName>
+    <active>true</active>
+    <description>Only supervisors can able to change the owner field in Case action</description>
+    <errorConditionFormula>AND($Profile.Name!=&apos;System Administrator&apos;,ISCHANGED(OwnerId), !ACIS_Submitted_to_Queue__c,
+$Setup.ACIS_Case_Action_Validation__c.ACIS_Validations_Disabled__c ==false)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>You do not have permission to modify Case Owner.</errorMessage>
+</ValidationRule>

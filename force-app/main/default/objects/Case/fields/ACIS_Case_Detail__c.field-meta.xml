@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Case_Detail__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ACIS_Case_Type__c = &apos;Foster Care&apos;, &quot;Case Action ID: &quot; &amp; CaseNumber&amp; &quot;; &quot;&amp;&quot; Case Head: &quot; &amp; ACIS_Case_Head_Name__c &amp; &quot;; &quot;&amp;&quot; Status: &quot; &amp; TEXT( Status ) &amp; &quot;; &quot;&amp;&quot;  Date Opened: &quot; &amp; TEXT(ACIS_DateOpened__c) ,IF(ACIS_Case_Type__c = &apos;Investigation&apos;, &quot;Case Action ID: &quot; &amp; CaseNumber&amp; &quot;; &quot;&amp;&quot; Case Head: &quot; &amp; ACIS_Case_Head_Name__c&amp; &quot;; &quot;&amp;&quot; Date Opened: &quot; &amp; TEXT(ACIS_DateOpened__c) &amp; &quot;; &quot;&amp;&quot; Date Due: &quot; &amp; TEXT(ACIS_Date_Due__c) &amp; &quot;; &quot;&amp;&quot; Allegation(s): &quot; &amp; ACIS_Allegations__c,  &quot;Case Action ID: &quot; &amp; CaseNumber&amp; &quot;; &quot;&amp;&quot; Subtype: &quot; &amp;  TEXT(Type)  &amp; &quot;; &quot;&amp;&quot; Case Head: &quot; &amp; ACIS_Case_Head_Name__c &amp; &quot;; &quot;&amp;&quot; Status: &quot; &amp; TEXT( Status )))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Case Detail</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

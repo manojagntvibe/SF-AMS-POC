@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Foster_case_record</fullName>
+    <fields>ACIS_Case_Type__c</fields>
+    <fields>CaseNumber</fields>
+    <fields>ACIS_Household__c</fields>
+    <fields>Status</fields>
+    <fields>ACIS_DateOpened__c</fields>
+    <fields>ACIS_DateClosed__c</fields>
+    <fields>ACIS_Investigation_Program_Area__c</fields>
+    <label>Foster case record</label>
+</CompactLayout>

@@ -1,0 +1,19 @@
+# Local /detect-incidents poll only. Cloud Detect is a ServiceNow webhook (AUTOMATION.md + Memories).
+poll:
+  lookback_minutes: 40
+cron_hint: "*/30 * * * *"
+servicenow:
+  table: incident
+  active_states: ["1", "2"]
+  short_description_keywords:
+    - Salesforce
+    - Case
+    - Lightning
+    - button
+    - Launch Workflow
+    - visibility
+  max_candidates: 50
+  fields: number,sys_id,short_description,description,category,subcategory,state,assignment_group,sys_created_on
+state_file: .cursor/ams-detect/state.json
+patterns_file: .cursor/ams-detect/patterns.yaml
+comment_template_file: .cursor/ams-detect/comment-template.md

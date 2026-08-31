@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Response_Time_On_Report__c</fullName>
+    <formula>IF( ISPICKVAL(ACIS_Incident__r.ACIS_ResponseTimeDecision__c, &quot;&quot;) ,DATEVALUE(ACIS_Incident__r.ACIS_Reported_Date_Time__c),CASE(ACIS_Incident__r.ACIS_ResponseTimeDecision__c,
+                      &quot;24 Hours&quot;, DATEVALUE(ACIS_Incident__r.ACIS_Reported_Date_Time__c)+ 1,
+		      &quot;3 Days&quot;, DATEVALUE(ACIS_Incident__r.ACIS_Reported_Date_Time__c)+ 3,
+                      &quot;7 Days&quot;, DATEVALUE(ACIS_Incident__r.ACIS_Reported_Date_Time__c)+ 7,					  
+                      DATEVALUE(ACIS_Incident__r.ACIS_Reported_Date_Time__c)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Response Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_DateOpened_earlier_Than_DateClosed</fullName>
+    <active>true</active>
+    <description>Date closed field is can&apos;t be earlier than Date opened field</description>
+    <errorConditionFormula>OR(ACIS_DateOpened__c &gt; DATEVALUE(ClosedDate),ACIS_DateOpened__c &gt; ACIS_DateClosed__c)</errorConditionFormula>
+    <errorMessage>Date closed can&apos;t be earlier than Date opened</errorMessage>
+</ValidationRule>

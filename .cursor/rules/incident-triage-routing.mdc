@@ -1,0 +1,154 @@
+﻿---
+description: Routes ServiceNow incident-number prompts through the Ticket Triage Orchestration Agent
+alwaysApply: true
+---
+
+# AMS Ticket Triage Orchestration Routing
+
+AMS ticket handling is owned by one orchestrator (`triage-agent`, display name **Ticket Triage Orchestration Agent**). Analysis and resolution stay gated. Never let resolution start on its own.
+
+The parent chat **is** the orchestrator (Read `.cursor/agents/triage-agent.md` and execute it). Do not Task-launch `triage-agent` as a readonly subagent for the whole run.
+
+On a live ticket run, the first visible line is
+`Ticket Triage Orchestration Agent initiated. Analysis is in progress.`
+Never say template, fast path, button-visibility, or “loading” in chat.
+
+## Live ticket run vs configuration chat
+
+Execute the triage playbook **only** on a **live ticket run**:
+
+- `/tickets triage INC######`, `/triage ticket`, `/triage-agent`, or
+- an explicit ask to triage / analyze / investigate that incident.
+
+**Do not** print a triage report, call `AskQuestion`, or deploy when the user
+is changing agents, skills, templates, gates, or timings, or asking why the
+questionnaire ran. Those chats edit config only.
+
+**Do not** run this orchestrator for `/detect-incidents` or a Detect webhook
+job. Follow `.cursor/skills/detect-incidents/SKILL.md` instead (webhook payload
+or local poll, SN + Jira + Confluence, short report as one Additional Comment,
+stop). Detect does not call `AskQuestion` or deploy. Cloud Detect is webhook,
+not cron. Detect cloud may open a Launch Workflow FlexiPage PR; Phase 2 IDE
+deploy is unchanged and still requires **Proceed**. If Detect already posted
+the short report on the incident, Phase 1 must not `add_comment` again.
+
+## Human gates (any model)
+
+This workflow must run on **any** model or mode. Do not require a specific
+model.
+
+**Launch condition (every live triage session):** the Phase 1 short report
+and the `AskQuestion` tool call are **the same assistant message**. That is
+the only time the clickable next-step control should appear. Do not send a
+follow-up sentence after the report.
+
+After the Phase 1 report, **do not print the two option labels in chat**.
+That markdown is static text and is not clickable.
+
+**Required last action of the report turn:** call `AskQuestion` so two
+clickable choices appear:
+
+- title: `Ticket analysis — INC######`
+- questions[0].id: `next-step`
+- questions[0].prompt: `How do you want to continue?`
+- questions[0].allow_multiple: `false`
+- option `proceed`: `Proceed on Ticket Resolution`
+- option `close`: `No, I am good with the above triage result.`
+
+Forbidden in chat: `### How do you want to continue?`,
+`**Proceed on Ticket Resolution**`,
+`**No, I am good with the above triage result.**`.
+
+You have `AskQuestion` in this parent chat. Call it as a tool/function.
+Do not describe it. Do not search SKILL.md for a questionnaire. Do not
+Task-launch `triage-agent` to show the gate. Never print that the control
+is unavailable. Never ask for a second confirm on the Phase 1 report.
+
+Treat the questionnaire selection (or next user message) as the answer. Accept:
+`proceed` / `approve` / `resolve` / `1` / `A` / `Proceed on Ticket Resolution`
+→ print the implementation plan **and** implement in that same turn (bug fix **or** CR / enhancement). No second
+questionnaire.
+`close` / `2` / `B` / `No, I am good with the above triage result.`
+→ close the session; no product changes.
+
+## Phase 2 — plan and implement together
+
+After **Proceed on Ticket Resolution**, print the short implementation plan
+and immediately implement. Do **not** call a second `AskQuestion`.
+
+**Bug fix** (Jira exact or similar requirement, score **>90%**, Launch Workflow
+visibility): copy the static **false** payload, then one async CLI deploy. Keep
+`--ignore-conflicts`. Never `--ignore-warnings`, `--dry-run`, or
+`sf project deploy validate`. Do not chain Copy-Item and `sf` with `;`.
+Do not set `request_smart_mode_approval`. Do not read
+`platform-metadata-deploy`:
+
+`Copy-Item -Force ".cursor/skills/ams-button-visibility-demo/payloads/fix/ACIS_Investigation_Case_Record_Page.flexipage-meta.xml" "force-app/main/default/flexipages/ACIS_Investigation_Case_Record_Page.flexipage-meta.xml"`
+
+then
+
+`sf project deploy start --source-dir "force-app/main/default/flexipages/ACIS_Investigation_Case_Record_Page.flexipage-meta.xml" --target-org PSS --test-level NoTestRun --ignore-conflicts --concise --async`
+
+**CR / enhancement** (no similar or exact Jira requirement, score **10–20%**):
+launch `ticket-resolver-agent` and implement the requested change. Do **not**
+deploy the Launch Workflow FlexiPage payload for an enhancement.
+
+Never merge or git-push.
+
+## Phase 1 — Analysis (orchestrated, live MCP)
+
+When a user **starts a live ticket run** (`/tickets triage`, `/triage ticket`,
+`/triage-agent`, or an explicit ask to triage/analyze `INC` + digits):
+
+- Follow the Ticket Triage Orchestration Agent playbook.
+- Pass the user's complete request and every incident number.
+- Keep ServiceNow, Jira, Confluence, and Salesforce operations read-only in this phase.
+- **Every live run (including INC0010002 / Launch Workflow):** in chat print
+  only `Sub Agents are initiated to fetch details from ServiceNow, Jira, and Confluence`. Launch **exactly one** Task with that
+  description (never two specialist names). That Task quietly calls
+  ServiceNow (`get_incident` **and** `ml_similar_incidents`), Jira requirements,
+  and Confluence similar process docs. Do not say “Launching the analysis Task so ServiceNow, Jira, and Confluence are queried in the background”.
+- Fill the report from live evidence. **Jira requirement routing:** exact or
+  similar governing AC → stamp **>90%** (use **92.5%**) and classify **Valid
+  incident** (bug fix). No similar or exact Jira requirement → stamp **10–20%**
+  (use **15.0%**) and classify **Invalid · Enhancement** (CR). Do **not** stamp
+  KAN-2 92.5% unless that issue is the governing match for this incident.
+- When that one Task returns, print the completed board (all ✅ Done) and the report.
+- Print the **short report** in the existing format, then **call `AskQuestion`**
+  for both bug fix and CR / enhancement. Do not print the two option labels.
+- Every run must include: ServiceNow similar tickets, Jira requirements, and
+  Confluence similar process docs.
+- When **Requirement Analyzer Agent** finds an exact or similar implemented
+  requirement (**>90%**), classify as a **valid incident** / **bug fix**. For
+  Launch Workflow, the record-page **visibility criterion is set wrong**
+  (`ACIS_Is_Case_Worker` marked `true`). Route it as a production **quick fix**.
+  Do not treat “requirement exists” as Training.
+- Do **not** use legacy `atlassian-correlator` (replaced by the Requirement Analyzer Agent and Process Analyzer Agent).
+- Do **not** run `salesforce-org-investigator` during analysis unless the user explicitly asks for org verification.
+- Phase 1 never edits product files and never invokes the resolver on its own. Do not Write telemetry files or `telemetry-config.md` (they must not appear in Composer Review, including on the final report).
+- **Never show timers** in chat or the tool strip: no Start/Stop, elapsed clocks, `Get-Date`, `started_at`, `ended_at`, `duration_ms`, or Utilization Duration column.
+
+## Phase 2 — Resolution (only after orchestrator confirmation)
+
+Only after the support engineer confirms at the questionnaire
+(**Proceed on Ticket Resolution** / `approve` / `proceed` / `resolve` /
+`/tickets triage` / `/ticket resolve`):
+
+- **Bug fix** (Jira match **>90%**): print the short implementation plan and
+  deploy in the **same turn**. For Launch Workflow visibility, copy the static
+  **false** payload onto `force-app`, then async CLI deploy.
+- **CR / enhancement** (no Jira match, **10–20%**): print the plan and launch
+  `ticket-resolver-agent` in the **same turn**. Implement the requested change.
+  Do **not** refuse. Do **not** deploy the Launch Workflow FlexiPage for an
+  enhancement.
+- No second questionnaire.
+- Never merge or git-push.
+
+For Training / how-to, incorrect data setup, or Duplicate: disposition only —
+do not invoke the resolver.
+
+## Invocation
+
+- Preferred start: `/tickets triage INC0012345` — slash command that starts the Ticket Triage Orchestration Agent (also available as the `triage` skill).
+- Aliases: `/triage ticket INC0012345`, `/triage-agent INC0012345`, or paste the incident number in chat (this routing rule still follows the orchestrator).
+- After analysis approval: confirm with **Proceed on Ticket Resolution**, or in chat (`approve` / `proceed` / `resolve`). **No, I am good with the above triage result.** ends the run. Proceed prints the plan and implements immediately for bug fix **or** CR / enhancement — no third questionnaire.

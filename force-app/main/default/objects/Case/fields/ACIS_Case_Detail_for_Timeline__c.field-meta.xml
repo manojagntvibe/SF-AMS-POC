@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Case_Detail_for_Timeline__c</fullName>
+    <externalId>false</externalId>
+    <formula>&quot;Case Action ID : &quot; &amp; CaseNumber&amp; &quot; &quot;&amp;BR()&amp;&quot; Case Head : &quot; &amp; ACIS_Case_Head_Name__c &amp; &quot; &quot;&amp;BR()&amp;&quot; Status : &quot; &amp; TEXT( Status ) &amp; &quot;  &quot;&amp;BR()&amp;&quot; Owner Name : &quot; &amp; If( Owner:Queue.QueueName!=NUll,Owner:Queue.QueueName,  Owner:User.FirstName &amp; &quot; &quot;&amp; Owner:User.LastName) &amp;&quot; &quot;&amp;BR()&amp;&quot; Program Area : &quot; &amp; IF(INCLUDES(ACIS_Program_Area__c, &quot;APS&quot;), &quot;APS &quot;, &quot; &quot;) &amp; IF(INCLUDES(ACIS_Program_Area__c, &quot;CPS&quot;), &quot;CPS &quot;, &quot; &quot;) &amp; IF(INCLUDES(ACIS_Program_Area__c, &quot;JJ&quot;), &quot;JJ &quot;, &quot; &quot;) &amp; IF(INCLUDES(ACIS_Program_Area__c, &quot;Prevention&quot;), &quot;Prevention &quot;, &quot; &quot;) &amp;&quot; &quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Case Detail for Timeline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

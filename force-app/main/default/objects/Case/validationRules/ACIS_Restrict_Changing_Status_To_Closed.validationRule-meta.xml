@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACIS_Restrict_Changing_Status_To_Closed</fullName>
+    <active>true</active>
+    <description>Other Users except Supervisor Profile should not be able to change Status to Closed</description>
+    <errorConditionFormula>AND($Permission.ACIS_Restrict_Changing_Case_Status_to_Closed != true,$Profile.Name!=&apos;System Administrator&apos;, OR(AND(PRIORVALUE(Status)!=&apos;Closed&apos;, ISPICKVAL( Status , &apos;Closed&apos;)),AND(PRIORVALUE( Status )!=&apos;Approved&apos;, ISPICKVAL( Status , &apos;Approved&apos;)),AND(PRIORVALUE( Status )!=&apos;Override&apos;, ISPICKVAL( Status , &apos;Override&apos;))), $Setup.ACIS_Case_Action_Validation__c.ACIS_Validations_Disabled__c ==false )</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Only a supervisor can change the Status to Approved, Override or Closed.</errorMessage>
+</ValidationRule>
