@@ -62,11 +62,13 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>false</rightValue>
                                 </criteria>
+                                <!-- AMS-FIX INC0010002: ACIS_Is_Case_Worker criterion changed true -> false (production quick fix) -->
                                 <criteria>
                                     <leftValue>{!$Permission.CustomPermission.ACIS_Is_Case_Worker}</leftValue>
                                     <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
+                                    <rightValue>false</rightValue>
                                 </criteria>
+                                <!-- /AMS-FIX -->
                                 </visibilityRule>
                         </valueListItems>
                         <valueListItems>
